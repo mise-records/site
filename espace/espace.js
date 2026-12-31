@@ -42,6 +42,30 @@
     });
   });
 
+  /* Rester connecté : les accès sont gardés sur cet appareil (localStorage de miserecords.ca), 180 jours. */
+  var CLE_LS = 'mise_espace', DUREE = 180 * 864e5;
+  function lire() { try { var o = JSON.parse(localStorage.getItem(CLE_LS) || 'null'); return o && Date.now() - o.t < DUREE && Array.isArray(o.a) ? o.a.filter(function (x) { return OK_URL.test(String(x.url)); }) : []; } catch (e) { return []; } }
+  function garder(acces) { if (!$('rs').checked) return; try { localStorage.setItem(CLE_LS, JSON.stringify({ t: Date.now(), a: acces })); } catch (e) {} }
+  function oublier() { try { localStorage.removeItem(CLE_LS); } catch (e) {} }
+  function retour() {
+    var a = lire(), ul = $('rtl'); ul.innerHTML = '';
+    a.forEach(function (x) { var li = document.createElement('li'), l = document.createElement('a'); l.href = x.url; l.textContent = T('Entrer : ', 'Enter: ') + (x.titre || T('mon espace', 'my space')); li.appendChild(l); ul.appendChild(li); });
+    $('rt').hidden = !a.length; $('h2c').textContent = a.length ? T('Un autre compte?', 'Another account?') : T('Connexion', 'Sign in');
+    return a.length;
+  }
+  $('oub').addEventListener('click', function () { oublier(); retour(); if (window.google && google.accounts && google.accounts.id) google.accounts.id.disableAutoSelect(); m.textContent = T('Cet appareil est oublié.', 'This device is forgotten.'); });
+  /* Lien reçu par courriel : https://miserecords.ca/espace/#k=CLÉ (ou #ad=CLÉ). On le garde, puis on entre. */
+  (function () {
+    var h = location.hash.match(/^#(k|ad)=([A-Za-z0-9_-]{20,64})$/);
+    if (!h) return;
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    var u = 'https://liens.miserecords.ca/portail/?' + h[1] + '=' + h[2];
+    var a = lire().filter(function (x) { return x.url !== u; });
+    a.unshift({ titre: h[1] === 'ad' ? T('ma fiche ayant droit', 'my rights holder form') : T('mon espace', 'my space'), url: u });
+    garder(a); location.replace(u);
+  })();
+  var deja = retour();
+
   function choix(acces) {
     var ul = $('ch'); ul.innerHTML = '';
     acces.forEach(function (a) {
@@ -58,12 +82,13 @@
     s.onload = function () {
       if (!window.google || !google.accounts || !google.accounts.id) return;
       google.accounts.id.initialize({
-        client_id: GOOGLE_ID, ux_mode: 'popup',
+        client_id: GOOGLE_ID, ux_mode: 'popup', auto_select: true, cancel_on_tap_outside: true, use_fedcm_for_prompt: true,
         callback: function (r) {
           m.textContent = T('Connexion…', 'Signing in…');
           appel('portailConnexionGoogle', [r.credential]).then(function (x) {
             var a = (x && x.acces) || [];
             var bons = a.filter(function (y) { return OK_URL.test(String(y.url)); });
+            if (bons.length) garder(bons);
             if (bons.length === 1) { location.href = bons[0].url; return; }
             m.textContent = bons.length ? T('Choisis ton espace :', 'Choose your space:') : T('Aucun espace trouvé pour ce compte.', 'No space found for this account.');
             choix(bons);
@@ -71,6 +96,7 @@
         }
       });
       $('gz').hidden = false;
+      if (!deja) google.accounts.id.prompt(); /* Un clic, et les fois suivantes Google reconnecte tout seul. */
       google.accounts.id.renderButton($('g'), { theme: 'filled_black', size: 'large', shape: 'rectangular', text: 'signin_with', locale: EN ? 'en' : 'fr-CA', width: Math.min(400, $('g').clientWidth || 360) });
     };
     document.head.appendChild(s);

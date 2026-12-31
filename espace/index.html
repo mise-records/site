@@ -36,6 +36,9 @@ form{display:flex;flex-direction:column;gap:12px}
 .etat{min-height:22px;margin:0;font-size:15px;color:#d3d5d9}
 .choix{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.choix a{display:block;padding:14px 16px;background:var(--p);text-decoration:none}
 .note{margin:0;font-size:14px;color:var(--g)}
+.case{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.case input{width:20px;height:20px;margin:0;accent-color:#fff}
+.lien{background:none;border:0;padding:0;min-height:44px;color:var(--g);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-align:left}
+#rt{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}#rt[hidden]{display:none}.choix a{font-size:17px}
 .bas{margin-top:auto;padding-top:28px;font-size:13px;color:var(--g);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .bas a{color:var(--b);text-decoration:none;border-bottom:1px solid currentColor}.liens{display:flex;gap:20px;align-items:center}.lg{background:none;border:0;color:var(--b);font:inherit;cursor:pointer;min-height:44px;padding:0}
 @media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.vis{height:46vh;min-height:300px}.titre{bottom:18px}.pan{padding-top:24px}}
@@ -47,10 +50,12 @@ form{display:flex;flex-direction:column;gap:12px}
 <div class="titre"><h1 data-en="Artist area">Espace artistes</h1><p data-en="For MISÉ Records artists and collaborators.">Pour les artistes et collaborateurs de MISÉ Records.</p></div>
 </div>
 <main class="pan">
-<h2 data-en="Sign in">Connexion</h2>
+<section id="rt" hidden><h2 data-en="Welcome back">Bon retour</h2><ul class="choix" id="rtl"></ul><button type="button" class="lien" id="oub" data-en="Not you? Forget this device">Pas toi? Oublier cet appareil</button></section>
+<h2 id="h2c" data-en="Sign in">Connexion</h2>
 <form id="f" novalidate>
 <label for="c" data-en="Your email">Ton courriel</label>
 <input id="c" name="c" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com" data-en-ph="name@example.com" required>
+<label class="case"><input type="checkbox" id="rs" checked> <span data-en="Stay signed in on this device">Rester connecté sur cet appareil</span></label>
 <button class="btn" id="b" type="submit" data-en="Email me my sign-in link">Recevoir mon lien de connexion</button>
 <p class="etat" id="m" role="status" aria-live="polite"></p>
 </form>
