@@ -18,7 +18,7 @@
     [].forEach.call(document.querySelectorAll('[data-en]'), function (el) { el.textContent = el.getAttribute('data-en'); });
     [].forEach.call(document.querySelectorAll('[data-en-ph]'), function (el) { el.placeholder = el.getAttribute('data-en-ph'); });
   }
-  var lg = $('lg');
+  var lg = $('lgb');
   lg.textContent = EN ? 'Français' : 'English'; lg.lang = EN ? 'fr' : 'en';
   lg.addEventListener('click', function () { try { localStorage.setItem('langue', EN ? 'fr' : 'en'); } catch (e) {} location.reload(); });
 
