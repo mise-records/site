@@ -4,7 +4,7 @@
    GOOGLE_CLIENT_ID du script porte la même valeur. */
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbzZYZhzy2GCF25q562CAOs4Alnr5ePmA-pgrTF9V_X7Gy2wXt-7PycqO4d_n_AWJ4Pq/exec';
-  var GOOGLE_ID = '';
+  var GOOGLE_ID = '146356475705-ekcmdrbk2379fo0hm8afc6j54dcnhajm.apps.googleusercontent.com';
   var OK_URL = /^https:\/\/(liens\.miserecords\.ca\/portail\/|script\.google\.com\/macros\/s\/)/;
   var $ = function (i) { return document.getElementById(i); };
   var f = $('f'), c = $('c'), m = $('m'), b = $('b');
