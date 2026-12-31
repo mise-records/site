@@ -760,7 +760,7 @@ void main(){if(P.y<.012+.012*sin(P.x*7.+t*1.3)+.008*sin(P.x*17.-t*2.1))discard;
  vec2 g=lettre(vec2(O.x,O.y+${BASE}));
  float dedans=step(length(O.xy/vec2(1.97,1.32)),1.)*smoothstep(.09,.05,g.x)*(1.-plat);
  if(dedans>.01&&mir<.5){vec3 ro=tourne(r),q=O+normalize(No)*.03;float hit=0.,tt=0.;vec3 b2=ro;
-  for(int i=0;i<9;i++){vec3 z=q+ro*tt;if(abs(z.z)>.40)break;float e=(texture(let_,vec2(z.x/4.1+.5,.5-z.y/2.7552)).r*255.-128.)/127.*.5;if(e>.004){hit=1.;break;}tt+=clamp(-e,.025,.3)/max(.25,length(ro.xy));}
+  for(int i=0;i<15;i++){vec3 z=q+ro*tt;if(abs(z.z)>.40)break;float e=(texture(let_,vec2(z.x/4.1+.5,.5-z.y/2.7552)).r*255.-128.)/127.*.5;if(e>.004){hit=1.;break;}tt+=clamp(-e,.025,.3)/max(.25,length(ro.xy));}
   if(hit>.5){vec3 z=q+ro*tt;float p2=clamp((.39-abs(z.z))/.39,0.,1.);c=mix(c,mix(env1(vec3(r.x,r.y,-r.z),4.5),env1(-r,5.),.5)*F*F*mix(.9,.28,p2),dedans);}
   else c=mix(c,env1(r,max(fx,2.6))*F*.92,dedans);}
  // au fond des lettres la lumière entre moins
@@ -793,7 +793,7 @@ let W=0,H=0,q=1,A,B,dist=null,VAO,NI=0,EE=1,tq=0,nq=0;
 // état : chaque lettre a sa lumière ; un ressort pour la caméra et la rotation
 const S={t:0,L:[0,0,0,0],M:[0,0,0,0],E:[0,0,0,0],G:new Float32Array(32),gi:0,yaw:-1.32,vy:0,ya:0,mx:0,my:0,cx:-.92,cy:-.33,n:1,nc:0,a:0,k:1,joue:0,der:-99,intro:0};
 let V=[0,0,0,0];const DG=matchMedia('(pointer:coarse)').matches;
-function taille(){const r=Math.min(devicePixelRatio||1,DG?2.1:1.5)*q,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(!w||!h||w==W&&h==H)return;W=cv.width=w;H=cv.height=h;libere(A);libere(B);A=cible(Math.max(2,w>>1),Math.max(2,h>>1),1);B=cible(Math.max(2,w>>2),Math.max(2,h>>2),0)}
+function taille(){const r=Math.min(devicePixelRatio||1,DG?3:1.5)*q,w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(!w||!h||w==W&&h==H)return;W=cv.width=w;H=cv.height=h;libere(A);libere(B);A=cible(Math.max(2,w>>1),Math.max(2,h>>1),1);B=cible(Math.max(2,w>>2),Math.max(2,h>>2),0)}
 function vue(){const a=W/H,k=S.k=a<.88?.88/a:Math.max(.8,Math.min(1,1.78/a)),ty=T0*k,hor=1-2*(a<1?.62:HOR);V=[ty*a,ty,-S.cx/D,hor]}
 function poser(P,mir){const u=P.u;gl.useProgram(P.p);u.C&&gl.uniform3f(u.C,S.cx,HC+S.cy,D);u.V&&gl.uniform4fv(u.V,V);u.R&&gl.uniform2f(u.R,W,H);u.t&&gl.uniform1f(u.t,S.t);u.yaw&&gl.uniform1f(u.yaw,S.yaw);u.nuit&&gl.uniform1f(u.nuit,S.n);u.mots&&gl.uniform1f(u.mots,nu?0:S.mot??0);u.nu&&gl.uniform1f(u.nu,nu);u.L&&gl.uniform4fv(u.L,S.E);u.G&&gl.uniform4fv(u.G,S.G);u.E&&gl.uniform1f(u.E,EE);u.mir&&gl.uniform1f(u.mir,mir);for(const k in TX)u[k]&&gl.uniform1i(u[k],TX[k])}
 function dessine(){if(!A)return;gl.bindVertexArray(null);gl.disable(gl.BLEND);
@@ -822,7 +822,7 @@ const fin=()=>{pt=null;S.lache=S.t};cv.addEventListener('pointerup',fin);cv.addE
 let av=null,go=0;const ici=()=>!document.hidden&&!e.closest('.vue').hidden&&(nu||scrollY<innerHeight*.98);
 function image(m){requestAnimationFrame(image);if(!go||!ici()){av=null;return}if(DFL.saute())return;const dt=Math.min(.05,(m-(av??m))/1000);
  // qualité : baisse par petits pas si l'ordi peine, jamais sous 0,8, et remonte
- if(av&&!DFL.oui()&&m-av<150){(S.fq??=[]).push(m-av);if(S.fq.length>=45){const f=S.fq.sort((x,y)=>x-y)[22];S.fq=[];if(f>21&&S.a>=1&&(devicePixelRatio||1)*q>.95&&q>(DG?.70:.62)){q-=.12;S.mx=q+.06;S.bn=0}else if(f<17.6&&q<Math.min(1,S.mx??1)&&++S.bn>8){q=Math.min(1,S.mx??1,q+.06);S.bn=0}}}av=m;
+ if(av&&!DFL.oui()&&m-av<150){(S.fq??=[]).push(m-av);if(S.fq.length>=45){const f=S.fq.sort((x,y)=>x-y)[22];S.fq=[];if(S.av){if(f>S.av*.93){q=S.qv;S.fige=1}S.av=0}if(f>21&&!S.fige&&(S.a>=1||f>32)&&(devicePixelRatio||1)*q>.95&&q>(DG?.70:.62)){S.av=f;S.qv=q;q-=.12;S.mx=q+.06;S.bn=0}else if(f<17.6&&q<Math.min(1,S.mx??1)&&++S.bn>8){q=Math.min(1,S.mx??1,q+.06);S.bn=0}}}av=m;
  S.t+=dt;if(S.a<1)S.a=calme?1:Math.min(1,S.a+dt/(S.vite?.9:DUR));const A=S.a<1?1-(1-S.a)**3:1,lib=Math.max(0,(S.a-.55)/.45),a=1-Math.exp(-dt*2.2);
  const X=nu?0:(calme?0:S.mx*.62+Math.sin(S.t*.11)*.2)*lib-.92*(1-A),Y=nu?0:(calme?0:-S.my*.10+.02)*lib-.33*(1-A);S.cx+=(X-S.cx)*(S.a<1?1-Math.exp(-dt*7):a);S.cy+=(Y-S.cy)*(S.a<1?1-Math.exp(-dt*7):a);
  if(!pt)S.ya*=Math.exp(-dt*.55);const cib=(calme?-.1:-.10-S.mx*.20+Math.sin(S.t*.23)*.17)*A+S.ya-1.22*(1-A);S.vy+=((cib-S.yaw)*26-S.vy*8.4)*dt;S.yaw+=S.vy*dt;
@@ -893,14 +893,14 @@ document.querySelectorAll('.lg41').forEach(b=>{const c=b.classList.contains('lgh
  // les fichiers arrivent en douceur, sans rien preparer : le defilement reste libre
  new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();setTimeout(()=>['scene.js','sdf.png','monde.webp','haut.webp','sol.webp','arbres.webp','foret.json','breathing.mp3'].forEach(n=>fetch('breathing/'+n,{priority:'low'}).catch(()=>{})),600)}},{rootMargin:'60% 0px'}).observe(z);
  // la 3D se prepare quand on s'approche du bouton, et part des qu'elle est prete
- let veut=0;const pret=()=>window.Z_&&$('#br-c').classList.contains('la'),part=()=>{charge();if(pret()||veut)return;try{const A=window.AC46??=new(window.AudioContext||webkitAudioContext)();A.resume()}catch(e){}veut=1;bt.classList.add('att46');tx.textContent=LG==='en'?'Loading':'Un instant';const t=setInterval(()=>{if(!pret())return;clearInterval(t);bt.classList.remove('att46');if(veut){veut=0;tx.textContent=LG==='en'?'Listen':'Écouter';bt.click()}},60)};
+ let veut=0;const pret=()=>window.Z_&&$('#br-c').classList.contains('la'),part=()=>{fort49();charge();if(pret()||veut)return;try{const A=window.AC46??=new(window.AudioContext||webkitAudioContext)();A.resume()}catch(e){}veut=1;bt.classList.add('att46');tx.textContent=LG==='en'?'Loading':'Un instant';const t=setInterval(()=>{if(!pret())return;clearInterval(t);bt.classList.remove('att46');if(veut){veut=0;tx.textContent=LG==='en'?'Listen':'Écouter';bt.click()}},60)};
  bt.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&charge());bt.addEventListener('focus',()=>charge());bt.addEventListener('click',part);$('#br-c').addEventListener('click',()=>{if(!pret())part()});
- let mo=0;addEventListener('breathing',()=>{clearTimeout(mo);mo=setTimeout(()=>z.classList.add('ecoute41'),8000);son.pause();ambi.maj()});son.addEventListener('play',()=>{window.Breathing?.arrete();ambi.maj()});son.addEventListener('pause',()=>ambi.maj())}
+ let mo=0;addEventListener('breathing',()=>{fort49();clearTimeout(mo);mo=setTimeout(()=>z.classList.add('ecoute41'),8000);son.pause();ambi.maj()});son.addEventListener('play',()=>{fort49();window.Breathing?.arrete();ambi.maj()});son.addEventListener('pause',()=>ambi.maj())}
 /* ambiance : le piano de Dipsy et l'eau, coupee au depart, seulement devant le lac */
-const ambi={on:(()=>{try{return localStorage.getItem('amb')!=='0'}catch(e){return true}})(),
+const fort49=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}};const ambi={on:(()=>{const d=matchMedia('(pointer:coarse)').matches;try{const v=localStorage.getItem('amb');return d?v==='1':v!=='0'}catch(e){return!d}})(),
  async pret(){return this.p??=(async()=>{this.c=new(window.AudioContext||webkitAudioContext);this.g=this.c.createGain();this.g.gain.value=0;this.g.connect(this.c.destination);this.c.onstatechange=()=>this.dit();const b=await this.c.decodeAudioData(await(await fetch('nappe.mp3')).arrayBuffer()),q=this.c.createBufferSource();q.buffer=b;q.loop=true;q.loopStart=1;q.loopEnd=65;q.connect(this.g);this.t0=this.c.currentTime;q.start(0,1)})().catch(()=>{this.p=null;this.c=null})},
  dit(){const m=this.on&&this.c?.state==='running';document.body.classList.toggle('amb',!!m);A('.ambi15').forEach(b=>{b.textContent=m?'Couper le son':'Activer le son';b.setAttribute('aria-pressed',!!m)})},
- async bascule(){const m=this.on&&this.c?.state==='running';this.on=!m;try{localStorage.setItem('amb',this.on?'1':'0')}catch(e){}if(this.on&&niv===0)regle(80);await this.pret();if(!this.c)return dire('Le son ne démarre pas ici');if(this.on)await this.c.resume();this.dit();this.maj()},
+ async bascule(){fort49();const m=this.on&&this.c?.state==='running';this.on=!m;try{localStorage.setItem('amb',this.on?'1':'0')}catch(e){}if(this.on&&niv===0)regle(80);await this.pret();if(!this.c)return dire('Le son ne démarre pas ici');if(this.on)await this.c.resume();this.dit();this.maj()},
  maj(rapide){if(!this.c)return;const v=location.hash.slice(1).split('/')[0],o=this.on&&(v===''||v==='contact')&&son.paused&&!document.hidden;this.joue=o;this.g.gain.cancelScheduledValues(this.c.currentTime);this.g.gain.setTargetAtTime(o?Math.min(1.5,(niv/80)**2):0,this.c.currentTime,rapide?.03:o?.9:.25);this.dit()}};
 /* le son est ouvert d'office : tout de suite si le navigateur le permet, sinon au premier geste */
 {let ev=0;const reveil=async e=>{if(!ambi.on||ambi.c?.state==='running')return;ev=performance.now();if(!ambi.c)ambi.pret();ambi.c?.resume().then(()=>{ambi.maj()}).catch(()=>{})};['pointerdown','pointerup','keydown','touchend'].forEach(t=>addEventListener(t,reveil,{capture:true,passive:true}));ambi.reveilA=()=>performance.now()-ev<900;if(ambi.on)ambi.pret().then(()=>ambi.maj())}
