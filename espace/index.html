@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="fr-CA"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#08090b">
+<title>Espace artistes · MISÉ Records</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:H;src:url(/instrument.woff2);font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{--n:#08090b;--b:#f4f4f2;--g:#96999f;--p:#1b1c1f;--m:20px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--n);color:var(--b);font:450 15px/1.5 H,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--b)}
+.page{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+.vis{position:relative;overflow:hidden;background:#111}
+.vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85)}
+.vis:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.5) 0,rgba(8,9,11,0) 30%,rgba(8,9,11,0) 55%,var(--n) 100%)}
+.haut{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--m) + env(safe-area-inset-top,0px)) var(--m) 0}
+.haut .lg{width:58px;height:39px;color:#fff;display:block}
+.haut nav{display:flex;gap:22px}.haut nav a{text-decoration:none;font-size:15px;color:#e7e8ea;min-height:44px;display:inline-flex;align-items:center}
+.titre{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:40px}
+h1{margin:0;font-weight:500;font-size:clamp(40px,5.2vw,68px);line-height:1.02;letter-spacing:-.02em}
+.titre p{margin:14px 0 0;font-size:18px;color:#d3d5d9;max-width:34ch}
+.pan{padding:clamp(40px,12vh,150px) clamp(20px,4vw,64px) 32px;display:flex;flex-direction:column;gap:18px}
+h2{margin:0 0 6px;font-weight:500;font-size:28px}
+label{font-size:16px}
+input{height:54px;background:var(--p);border:1px solid transparent;color:var(--b);padding:0 16px;font:16px H,system-ui,sans-serif;border-radius:0;width:100%}
+input:focus{outline:none;border-color:#fff}input::placeholder{color:#8c8f95}
+.btn{height:54px;width:100%;background:none;border:1px solid #fff;color:#fff;font:16px H,system-ui,sans-serif;cursor:pointer;border-radius:0}
+.btn:hover{background:#fff;color:var(--n)}.btn:disabled{opacity:.5;cursor:wait}
+.btn:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+form{display:flex;flex-direction:column;gap:12px}
+.ou{display:flex;align-items:center;gap:14px;color:var(--g);font-size:13px}.ou:before,.ou:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.14)}
+#g{min-height:44px}
+.etat{min-height:22px;margin:0;font-size:15px;color:#d3d5d9}
+.choix{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.choix a{display:block;padding:14px 16px;background:var(--p);text-decoration:none}
+.note{margin:0;font-size:14px;color:var(--g)}
+.bas{margin-top:auto;padding-top:28px;font-size:13px;color:var(--g);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bas a{color:var(--b);text-decoration:none;border-bottom:1px solid currentColor}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.vis{height:46vh;min-height:300px}.titre{bottom:18px}.pan{padding-top:24px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="mk"><rect width="396" height="266" fill="#000"/><g><g> <g> <path fill="#fff" d="M281.21,253.27c-55.8,17.29-120.41,16.43-175.52-3.01-40.09-14.15-80.83-40.82-98.05-80.8-10.01-23.23-10.21-48.99-.45-72.32,12.42-29.66,38.05-52.29,65.99-67.42C112.46,8.44,158.44-.69,202.95.04c43.82.72,89.53,11.23,127.24,33.88,24.38,14.65,46.09,34.95,57.73,61.21,9,20.3,10.6,42.7,4.16,64.03-8.24,27.32-28.37,49.75-51.65,65.82-18.16,12.53-38.07,21.73-59.23,28.28"/> <path fill="#000" d="M58.03,200.31l6.54,14.01c.32.69-.42,1.38-1.09,1.03-6.53-3.42-12.31-6.96-18.28-10.94-.06-.04-.12-.09-.16-.14-13.77-15.77-25.53-34.98-29.75-55.67-6.82-33.41,8.34-60.45,30.54-84.41.04-.05.09-.09.15-.12,11.2-7.54,22.61-14.27,34.49-20.43.65-.34,1.36.31,1.1.99-3.85,10.01-6.57,19.47-8.7,29.75-4.37,23.8-4.68,48.13.19,72.2.18.9,1.49.81,1.56-.1,1.57-20.54,5.11-40.48,11.16-60.34,5.7-18.72,13.14-36.52,21.83-53.89.09-.19.26-.33.46-.4,12.71-4.37,25.22-8.05,38.47-10.71.55-.11,1.04.37.93.93-9.84,51.15-12.3,103.2-7.48,155.13,1.89,22.42,5.09,44.42,8.57,66.36.08.53-.38,1-.92.91-9.8-1.65-19.01-3.78-28.35-6.41-.27-.08-.49-.3-.56-.57-8.14-31.83-12.85-63.94-13.85-96.78-.62-13.31.27-26.08.97-39.3.05-.97-1.35-1.16-1.57-.22-3.98,17.66-6.08,35.57-7.35,53.71-1.2,25.52.21,50.44,4.12,76.09.09.6-.5,1.08-1.07.85l-18.33-7.22c-.17-.07-.31-.19-.4-.35-8.78-15.59-16.25-31.59-22.51-48.45-4.02-10.76-6.86-21.23-9.22-32.45-2.38-11.33-3.17-22.45-3.24-33.99,0-.96-1.39-1.09-1.57-.15-5.87,31.13.13,61.78,13.32,91.1"/> <path fill="#000" d="M266.55,234.74c-45.91,37.58-67.97-12.04-67.25-51.64.04-2.05,1.73-3.73,3.91-3.92l26.84-2.36c2.61-.23,4.84,1.76,4.71,4.2-1.91,35.56,24.04,32.36,23.82.81-.29-5.9-2.85-10.83-7.08-14.19-.13-.1-.26-.2-.4-.29-5.91-3.77-18.73-11.13-24.93-14.53-.09-.05-.17-.1-.26-.15-35.45-22.16-36.58-93.22-6.55-116.98.16-.13.33-.24.51-.35,37.99-22.83,69.5,14.59,71.63,50.6.13,2.2-1.62,4.1-3.97,4.27l-24.88,1.85c-2.42.18-4.53-1.54-4.65-3.8-1.63-32.67-29.83-28.89-22.24,2.84.03.14.07.28.12.42,5.18,15.37,26.13,19.59,38.77,28.38,36.2,25.83,18.22,89.03-7.76,114.56-.1.1-.22.2-.33.3"/> <path fill="#000" d="M383.99,141.85l-39.41,8.76c-.31.07-.54.32-.57.64-1.03,8.79-2.86,17.32-5.35,26.27-.16.58.39,1.1.96.91,13.97-4.84,26.98-10.07,40.65-15.8.62-.26,1.25.37.97.99-5.75,12.63-13.72,23.44-22.8,33.58-.05.05-.1.1-.16.13-20.28,13.07-41.51,23.92-64.28,32.71-.58.22-1.17-.33-.97-.93,15.63-48.41,20.65-95.75,8.92-145.46-2.2-10.03-4.83-19.35-8.19-29.15-.18-.51.24-1.04.78-.99,11.69,1.16,22.7,2.65,33.99,4.69,10.85,2.25,21.09,4.73,31.52,8.26.11.04.22.1.3.19,8,8.05,14.02,17.11,19.27,27.02.27.52-.14,1.14-.72,1.09l-39.15-3.37c-.52-.04-.92.45-.77.95,2.26,7.9,3.87,15.5,5.1,23.52.06.38.4.65.78.63l38.31-2.43c.36-.02.68.21.77.56,2.25,8.66,2.2,17.35.64,26.64-.05.3-.28.54-.58.61"/> <path fill="#000" d="M165.09,246.77c-2.69-.25-4.85-2.36-5.15-5.05l-5.37-47.36c-2.42-26.86-3.54-53.26-3.34-80.25l2.12-44.42c.14-2.87,2.38-5.19,5.25-5.42l22.67-1.83c3.34-.27,6.2,2.39,6.17,5.74-.24,34.44.08,68.48,1.24,102.95l3.51,71.02c.16,3.32-2.53,6.1-5.85,6-7.06-.21-14.08-.71-21.25-1.38"/> <path fill="#000" d="M180.08,52.03l-15.03,1.32c-5.4.48-9.86-4.15-9.18-9.53l2.31-18.4c.48-3.82,3.46-6.86,7.28-7.37,4.53-.6,9.06-1.08,13.65-1.49,5.06-.45,9.37,3.63,9.23,8.71l-.51,18.51c-.12,4.32-3.45,7.86-7.76,8.24"/> <path fill="#000" d="M325.88,53.32l-15.23-3.45c-.98-.22-1.75-.96-2.01-1.93l-4.31-16.21c-.56-2.09,1.46-3.95,3.51-3.22,6.69,2.36,13.06,4.95,19.66,7.98.94.43,1.55,1.38,1.56,2.42l.1,11.76c.01,1.73-1.59,3.03-3.28,2.64"/> </g> </g></g></mask><symbol id="lg" viewBox="0 0 396 265.58"><rect width="396" height="266" fill="currentColor" mask="url(#mk)"/></symbol></defs></svg>
+<div class="page">
+<div class="vis"><img src="/partage-3.jpg" alt="" width="1200" height="630">
+<header class="haut"><a href="/" aria-label="MISÉ Records, accueil"><svg class="lg" viewBox="0 0 396 265.58"><use href="#lg"/></svg></a><nav aria-label="Principal"><a href="/#sunthy">Sunthy</a><a href="/#dipsy">Dipsy</a><a href="/#label">Label</a><a href="/#contact">Contact</a></nav></header>
+<div class="titre"><h1>Espace artistes</h1><p>Pour les artistes et collaborateurs de MISÉ Records.</p></div>
+</div>
+<main class="pan">
+<h2>Connexion</h2>
+<form id="f" novalidate>
+<label for="c">Ton courriel</label>
+<input id="c" name="c" type="email" autocomplete="email" inputmode="email" placeholder="nom@exemple.com" required>
+<button class="btn" id="b" type="submit">Recevoir mon lien de connexion</button>
+<p class="etat" id="m" role="status" aria-live="polite"></p>
+</form>
+<div id="gz" hidden><div class="ou">ou</div><div id="g"></div></div>
+<ul class="choix" id="ch" hidden></ul>
+<p class="note">Pas de mot de passe à retenir. Seuls les courriels inscrits par MISÉ reçoivent un lien.</p>
+<div class="bas"><span>Pas encore d’accès? <a href="mailto:contact@miserecords.ca">contact@miserecords.ca</a></span><a href="/">Retour au site</a></div>
+</main>
+</div>
+<script src="espace.js"></script>
+</body></html>
